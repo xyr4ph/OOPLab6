@@ -1,0 +1,151 @@
+<Window x:Class="OOPLab6.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Графический редактор — OOPLab6"
+        Height="660" Width="1020"
+        WindowStartupLocation="CenterScreen"
+        Background="#F2F2F2">
+
+    <DockPanel>
+
+        <!-- ════════════════════════
+             MENU (File + Tools)
+             ════════════════════════ -->
+        <Menu DockPanel.Dock="Top" Background="#E0E0E0">
+            <MenuItem Header="_File">
+                <MenuItem Header="_Save..." Click="MenuSave_Click" InputGestureText="Ctrl+S"/>
+                <MenuItem Header="_Load..." Click="MenuLoad_Click" InputGestureText="Ctrl+O"/>
+            </MenuItem>
+            <MenuItem Header="_Tools">
+                <MenuItem Header="_Plugin Settings" Click="MenuSettings_Click"/>
+            </MenuItem>
+        </Menu>
+
+        <!-- ═══════════════════════════════════════════════════
+             TOP TOOLBAR  (populated dynamically in code-behind)
+             ═══════════════════════════════════════════════════ -->
+        <ToolBarTray DockPanel.Dock="Top" Background="#E0E0E0">
+            <ToolBar x:Name="ShapeToolBar" Band="0" BandIndex="0">
+
+                <!-- Shape buttons are added here by code-behind -->
+
+                <Separator/>
+
+                <!-- Stroke color swatches -->
+                <TextBlock Text="Контур:" VerticalAlignment="Center" Margin="4,0,4,0"/>
+                <ItemsControl x:Name="StrokeColorPanel">
+                    <ItemsControl.ItemsPanel>
+                        <ItemsPanelTemplate>
+                            <StackPanel Orientation="Horizontal"/>
+                        </ItemsPanelTemplate>
+                    </ItemsControl.ItemsPanel>
+                </ItemsControl>
+
+                <Separator/>
+
+                <!-- Fill color swatches -->
+                <TextBlock Text="Заливка:" VerticalAlignment="Center" Margin="4,0,4,0"/>
+                <ItemsControl x:Name="FillColorPanel">
+                    <ItemsControl.ItemsPanel>
+                        <ItemsPanelTemplate>
+                            <StackPanel Orientation="Horizontal"/>
+                        </ItemsPanelTemplate>
+                    </ItemsControl.ItemsPanel>
+                </ItemsControl>
+
+                <Separator/>
+
+                <!-- Line thickness -->
+                <TextBlock Text="Толщина:" VerticalAlignment="Center" Margin="4,0,4,0"/>
+                <Slider x:Name="ThicknessSlider"
+                        Minimum="1" Maximum="12" Value="2"
+                        Width="80" VerticalAlignment="Center"
+                        TickFrequency="1" IsSnapToTickEnabled="True"
+                        ToolTip="Толщина линии"/>
+                <TextBlock x:Name="ThicknessLabel"
+                           Text="2" Width="20"
+                           VerticalAlignment="Center"
+                           Margin="2,0,6,0"/>
+
+                <Separator/>
+
+                <!-- Edit actions -->
+                <Button x:Name="UndoButton"
+                        Content="↩ Отмена"
+                        Padding="6,3" Margin="2,0"
+                        ToolTip="Удалить последнюю фигуру (Ctrl+Z)"
+                        Click="UndoButton_Click"/>
+
+                <Button x:Name="ClearButton"
+                        Content="🗑 Очистить"
+                        Padding="6,3" Margin="2,0"
+                        ToolTip="Удалить все фигуры"
+                        Click="ClearButton_Click"/>
+
+            </ToolBar>
+        </ToolBarTray>
+
+        <!-- ═══════════════════
+             BOTTOM STATUS BAR
+             ═══════════════════ -->
+        <StatusBar DockPanel.Dock="Bottom" Background="#D8D8D8">
+            <StatusBarItem>
+                <TextBlock x:Name="StatusText" Text="Выберите фигуру и нарисуйте её мышью"/>
+            </StatusBarItem>
+            <Separator/>
+            <StatusBarItem>
+                <TextBlock x:Name="CountText" Text="Фигур: 0"/>
+            </StatusBarItem>
+            <Separator/>
+            <StatusBarItem>
+                <TextBlock x:Name="CoordsText" Text=""/>
+            </StatusBarItem>
+        </StatusBar>
+
+        <!-- ═══════════════════════════════
+             MAIN AREA: canvas + shape list
+             ═══════════════════════════════ -->
+        <Grid>
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*"/>
+                <ColumnDefinition Width="200"/>
+            </Grid.ColumnDefinitions>
+
+            <!-- Drawing canvas -->
+            <Border Grid.Column="0"
+                    BorderBrush="#AAAAAA" BorderThickness="1"
+                    Margin="6,6,3,6" CornerRadius="3">
+                <ScrollViewer HorizontalScrollBarVisibility="Auto"
+                              VerticalScrollBarVisibility="Auto">
+                    <Canvas x:Name="DrawingCanvas"
+                            Width="800" Height="560"
+                            Background="White"
+                            Cursor="Cross"
+                            MouseDown="Canvas_MouseDown"
+                            MouseMove="Canvas_MouseMove"
+                            MouseUp="Canvas_MouseUp"
+                            MouseLeave="Canvas_MouseLeave"/>
+                </ScrollViewer>
+            </Border>
+
+            <!-- Right panel: shape list -->
+            <Grid Grid.Column="1" Margin="3,6,6,6">
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="*"/>
+                </Grid.RowDefinitions>
+
+                <TextBlock Grid.Row="0"
+                           Text="Список фигур:"
+                           FontWeight="Bold" Margin="0,0,0,4"/>
+
+                <ListBox Grid.Row="1"
+                         x:Name="ShapeListBox"
+                         FontFamily="Consolas" FontSize="11"
+                         BorderBrush="#AAAAAA" BorderThickness="1"
+                         ScrollViewer.HorizontalScrollBarVisibility="Auto"/>
+            </Grid>
+        </Grid>
+
+    </DockPanel>
+</Window>

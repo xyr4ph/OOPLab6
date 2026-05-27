@@ -1,0 +1,4 @@
+<Solution>
+  <Project Path="../OOPLab6.Plugins.Foreign/OOPLab6.Plugins.Foreign.csproj" />
+  <Project Path="OOPLab6.csproj" />
+</Solution>
